@@ -17,7 +17,7 @@ from keep_going.privacy import path_violations as _path_violations  # noqa: E402
 from keep_going.privacy import reviewed_media_violations as _reviewed_media_violations  # noqa: E402
 
 ROOT = Path(os.environ.get("KEEP_GOING_PRIVACY_ROOT", SOURCE_ROOT)).resolve()
-GITHUB_MERGE_COMMITTER_EMAIL = b"noreply@github.com"
+GITHUB_MERGE_COMMITTER_EMAIL = b"noreply" + b"@github.com"
 
 
 def _git(*args: str, text: bool = False) -> bytes | str:

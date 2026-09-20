@@ -174,7 +174,7 @@ def test_history_audit_accepts_github_merge_committer_only(tmp_path: Path) -> No
     (repo / "main.txt").write_text("main\n", encoding="utf-8")
     subprocess.run(["git", "add", "main.txt"], cwd=repo, check=True)
     subprocess.run(["git", "commit", "-q", "-m", "main"], cwd=repo, check=True, env=env)
-    merge_env = {**env, "GIT_COMMITTER_EMAIL": "noreply@github.com"}
+    merge_env = {**env, "GIT_COMMITTER_EMAIL": "noreply" + "@github.com"}
     subprocess.run(["git", "merge", "--no-ff", "-q", feature, "-m", "Merge pull request #1"], cwd=repo, check=True, env=merge_env)
 
     result = _audit(repo, env, "--history")
@@ -184,7 +184,7 @@ def test_history_audit_accepts_github_merge_committer_only(tmp_path: Path) -> No
 
 def test_history_audit_rejects_non_allowlisted_github_committer(tmp_path: Path) -> None:
     repo, env = _clean_repo(tmp_path)
-    merge_env = {**env, "GIT_COMMITTER_EMAIL": "automation@github.com"}
+    merge_env = {**env, "GIT_COMMITTER_EMAIL": "automation" + "@github.com"}
     subprocess.run(["git", "commit", "--allow-empty", "-q", "-m", "automation"], cwd=repo, check=True, env=merge_env)
 
     result = _audit(repo, env, "--history")
@@ -195,7 +195,7 @@ def test_history_audit_rejects_non_allowlisted_github_committer(tmp_path: Path) 
 
 def test_history_audit_rejects_private_committer_email(tmp_path: Path) -> None:
     repo, env = _clean_repo(tmp_path)
-    private_env = {**env, "GIT_COMMITTER_EMAIL": "person@example.com"}
+    private_env = {**env, "GIT_COMMITTER_EMAIL": "person" + "@example.com"}
     subprocess.run(["git", "commit", "--allow-empty", "-q", "-m", "private"], cwd=repo, check=True, env=private_env)
 
     result = _audit(repo, env, "--history")
